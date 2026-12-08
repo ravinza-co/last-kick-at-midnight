@@ -39,6 +39,9 @@ export function createPlayableMatch() {
     goalTimer: 0,
     lastScorer: null,
     crowd: 0.25,
+    shotInFlight: false,
+    shotAimTop: true,
+    shotTeam: null,
     passTargetId: null,
     message: 'FINAL — 15 minutes left. Shape the move!',
     memory: 'BARA REMEMBERS: their keeper dives LEFT 7/10',
@@ -69,6 +72,7 @@ export function kickoffReset(state, concededTeam) {
   state.ball.trail = [];
   state.ball.ownerId = concededTeam === 'red' ? 'r-fw' : 'b-fw';
   state.passTargetId = null;
+  state.shotInFlight = false;
   state.phase = 'play';
   return state;
 }
@@ -167,6 +171,8 @@ export function shootBall(state, carrier, aimTop) {
   // A shot rises: height grows, the shadow separates on screen, and power
   // comes from stamina. Red attacks right; aimTop picks the top corner —
   // the corner Bara's memory points at, away from the left-diving keeper.
+  // The crowd surges the moment the shot is struck, and the keeper commits
+  // to his dive early — the blue keeper dives LEFT, as Bara remembers.
   const goalX = carrier.team === 'red' ? PITCH.width + 2 : -2;
   const goalY = aimTop ? PITCH.goalTop + 2 : PITCH.goalBottom - 2;
   const dx = goalX - state.ball.x;
@@ -178,6 +184,12 @@ export function shootBall(state, carrier, aimTop) {
   state.ball.height = 1;
   state.ball.ownerId = null;
   state.passTargetId = null;
+  state.shotInFlight = true;
+  state.shotAimTop = aimTop;
+  state.shotTeam = carrier.team;
+  state.crowd = Math.min(1, state.crowd + 0.55);
+  const keeper = playerById(state, carrier.team === 'red' ? 'b-gk' : 'r-gk');
+  if (keeper) keeper.dive = carrier.team === 'red' ? -1 : (aimTop ? -1 : 1);
   state.message = aimTop ? 'Shot rising to the TOP corner!' : 'Shot driven low!';
   return state.ball;
 }
@@ -219,7 +231,10 @@ export function stepMatch(state, input, dt) {
   }
 
   state.clockSec = Math.min(MATCH_SECONDS, state.clockSec + dt);
-  state.crowd = Math.max(0.25, state.crowd - dt * 0.25);
+  // The crowd holds its roar while a shot is in flight, then settles.
+  state.crowd = state.shotInFlight
+    ? Math.min(1, state.crowd + dt * 0.8)
+    : Math.max(0.25, state.crowd - dt * 0.25);
 
   const me = rian(state);
   const speed = (input.sprint ? 21 : 13) * tiredSpeedFactor(me);
@@ -275,6 +290,7 @@ export function stepMatch(state, input, dt) {
     if (taker && Math.hypot(taker.x - b.x, taker.y - b.y) < 3.4) {
       b.ownerId = taker.id;
       state.passTargetId = null;
+      state.shotInFlight = false;
       if (taker.id === 'r-fw') state.message = 'Rian has it — pass or shoot top-right!';
     }
   }
@@ -286,6 +302,7 @@ export function stepMatch(state, input, dt) {
     state.phase = 'goal';
     state.goalTimer = 2.2;
     state.crowd = 1;
+    state.shotInFlight = false;
     state.ball.ownerId = null;
     state.message = scorer === 'red' ? 'GOAL! Top corner — as Bara said!' : 'Blue score. Chase the game!';
     const keeper = playerById(state, scorer === 'red' ? 'b-gk' : 'r-gk');

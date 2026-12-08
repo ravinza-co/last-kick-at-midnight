@@ -64,12 +64,12 @@ export function drawObjectiveBannerAndChecklist(ctx, state) {
   // four labelled pills with live state instead of hidden mechanics.
   const me = rian(state);
   const items = [
-    `✓ PASS TRAVELS`,
+    state.shotInFlight ? 'SHOT RISING ↑' : '✓ PASS TRAVELS',
     `STAMINA ${Math.round(me.stamina)}%`,
     state.ball.ownerId && state.ball.ownerId.startsWith('b-') ? 'PRESS THE BALL!' : 'PRESSING: BLUE',
-    state.crowd > 0.7 ? 'CROWD: GOAL!!!' : 'CROWD READY',
+    state.crowd > 0.7 ? 'CROWD: ROARING!!!' : 'CROWD READY',
   ];
-  ctx.font = '800 15px system-ui, sans-serif';
+  ctx.font = '800 16px system-ui, sans-serif';
   let x = 104;
   for (const item of items) {
     const iw = ctx.measureText(item).width + 24;

@@ -1,7 +1,8 @@
 // Last Kick at Midnight — entry program (Node 22, standard library only).
 // The game is the static site under game/: a playable 5v5 mini match on a
 // marked pitch with two goals, two teams, ball physics, pressing, passing,
-// shooting, stamina and a 90-second clock shown as 75:00 to 90:00.
+// shooting with a rising trajectory and a surging crowd, stamina and a
+// 90-second clock shown as 75:00 to 90:00.
 // This program hands the entry in: it copies game/ and screenshots/ beside
 // this file into the output directory and writes dossier.json with the
 // vendored make.fun library, the summary the judge reads with the shots.

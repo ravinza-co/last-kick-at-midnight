@@ -98,6 +98,33 @@ check('stamina drains on sprint, recovers in shape, tires the legs', () => {
   assert.equal(tiredSpeedFactor(me), 1);
 });
 
+check('a struck shot surges the crowd and commits the keeper dive', () => {
+  const s = createPlayableMatch();
+  const me = rian(s);
+  me.x = 80; me.y = 36;
+  s.ball.x = 82; s.ball.y = 36; s.ball.ownerId = 'r-fw';
+  const crowdBefore = s.crowd;
+  shootBall(s, me, true);
+  assert.equal(s.shotInFlight, true, 'shot is in flight');
+  assert.ok(s.crowd > crowdBefore + 0.4, `crowd surges ${crowdBefore} -> ${s.crowd}`);
+  assert.equal(playerById(s, 'b-gk').dive, -1, 'blue keeper dives LEFT, as Bara remembers');
+  for (let i = 0; i < 40 && s.phase === 'play'; i += 1) stepMatch(s, idle, 0.05);
+  assert.equal(s.shotInFlight, false, 'flight ends with the goal');
+  assert.equal(s.score.red, 3);
+});
+
+check('a travelling ball leaves a wake trail', () => {
+  const s = createPlayableMatch();
+  const me = rian(s);
+  me.x = 78; me.y = 36;
+  s.ball.x = 80; s.ball.y = 36; s.ball.ownerId = 'r-fw';
+  shootBall(s, me, true);
+  stepMatch(s, idle, 0.05);
+  stepMatch(s, idle, 0.05);
+  assert.ok(s.ball.trail.length >= 2, `wake grows (${s.ball.trail.length})`);
+  assert.ok(s.ball.x > 80, 'ball travelled toward goal');
+});
+
 check('pressing burns the presser stamina', () => {
   const s = createPlayableMatch();
   const presser = playerById(s, 'b-df');
@@ -110,4 +137,4 @@ check('pressing burns the presser stamina', () => {
   assert.ok(presser.stamina < before, `presser tired ${before} -> ${presser.stamina}`);
 });
 
-console.log(`\n${passed}/8 match tests PASS`);
+console.log(`\n${passed}/10 match tests PASS`);

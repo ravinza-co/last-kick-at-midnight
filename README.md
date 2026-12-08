@@ -24,7 +24,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 Run the local proof (goal detection, clock end, kickoff reset, pass
-travel, pressing, stamina drain and recovery):
+travel, shot crowd surge and keeper dive, ball wake, pressing, stamina
+drain and recovery):
 
 ```sh
 node test/match.test.mjs
@@ -36,8 +37,14 @@ node test/match.test.mjs
   teams in red and blue kits, a ball with physics and a travel trail,
   a scoreboard, and a clock that runs 75:00 to 90:00 and ends the match.
 - Move with WASD or arrow keys. Pass with J or a click — the pass lane
-  to the open teammate is drawn and labelled. Shoot with Space or K;
-  the shot rises and its shadow separates. Sprint with Shift.
+  to the open teammate is drawn and labelled, and stays drawn while the
+  pass travels. Shoot with Space or K; the shot rises, its dotted gold
+  trajectory arcs to the target corner, the keeper commits to his dive,
+  and the crowd surges the moment the shot is struck. Sprint with Shift.
+- Big, chunky players in numbered kits and a ball with a bold travel
+  wake, so kits, numbers and the ball read at thumbnail size and at
+  speed. The systems checklist under the pitch names the live state:
+  pass travels or shot rising, stamina, pressing, crowd roaring.
 - Stamina is a real system: sprinting drains it, a tired player runs
   slower and shoots weaker, and holding team shape recovers it. The
   stamina bar sits in the scoreboard and under Rian.

@@ -115,9 +115,12 @@ export function paintCrowdThatReacts(ctx, state, t) {
     }
   }
   ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.font = '700 15px system-ui, sans-serif';
+  ctx.font = '800 16px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(state.crowd > 0.7 ? 'CROWD: GOAL!!!' : 'CROWD', 640, 90);
+  ctx.fillText(
+    state.phase === 'goal' ? 'CROWD: GOAL!!!' : state.shotInFlight ? 'CROWD: SHOT!!!' : 'CROWD',
+    640, 90,
+  );
 }
 
 export function paintFloodlights(ctx) {

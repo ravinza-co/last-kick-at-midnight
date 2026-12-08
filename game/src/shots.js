@@ -14,40 +14,60 @@ function place(state, id, x, y) {
 export function stageScreenshotMoment(state, shot) {
   state.shot = shot;
   if (shot === 'cover') {
-    // Kickoff of the last 15 minutes: both teams in formation, Rian on
-    // the ball at the centre spot, every system pill already visible.
+    // 87:30, the last kick itself: Rian has just struck, the shot is
+    // rising toward the top-right corner, keeper TOMO has dived LEFT —
+    // exactly as Bara remembered — and the crowd is roaring. The pass
+    // that shaped it still shows: Ari's lane behind, a presser beaten.
     state.score = { red: 2, blue: 2 };
-    state.clockSec = 0;
+    state.clockSec = 75;
     state.phase = 'play';
-    state.crowd = 0.4;
-    state.message = 'FINAL 2–2 · 15 MINUTES LEFT — shape the move!';
-    place(state, 'r-fw', 48, 30);
-    place(state, 'r-mf2', 38, 45);
-    place(state, 'r-mf1', 38, 15);
-    place(state, 'b-fw', 54, 30);
-    place(state, 'b-df', 76, 30);
-    state.ball.x = 50; state.ball.y = 31;
-    state.ball.ownerId = 'r-fw';
-    playerById(state, 'r-fw').stamina = 88;
+    state.crowd = 0.95;
+    state.shotInFlight = true;
+    state.shotAimTop = true;
+    state.shotTeam = 'red';
+    state.message = '87:30 — RIAN SHOOTS TOP-RIGHT!';
+    place(state, 'r-fw', 80, 36);
+    place(state, 'r-mf2', 66, 48);
+    place(state, 'r-mf1', 55, 14);
+    place(state, 'r-df', 30, 30);
+    place(state, 'b-df', 72, 27);
+    place(state, 'b-mf1', 64, 11);
+    place(state, 'b-mf2', 68, 44);
+    place(state, 'b-fw', 44, 30);
+    const keeper = place(state, 'b-gk', 95, 27);
+    keeper.dive = -1;
+    state.ball.x = 84.5; state.ball.y = 33;
+    state.ball.height = 0.75;
+    state.ball.ownerId = null;
+    state.ball.trail = [
+      { x: 80.8, y: 35.8 }, { x: 81.8, y: 35.1 }, { x: 82.8, y: 34.4 },
+      { x: 83.7, y: 33.7 },
+    ];
+    playerById(state, 'r-fw').stamina = 57;
+    playerById(state, 'b-df').stamina = 38;
   } else if (shot === 'attack') {
-    // Shaping the move at 82:14: Rian on the ball, Ari open on the pass
-    // lane, a blue defender pressing, stamina spent but working.
+    // Shaping the move at 82:14: the pass is travelling to Ari on the
+    // open lane, a blue defender pressing Rian, stamina spent but working.
     state.score = { red: 2, blue: 2 };
     state.clockSec = 43.4;
     state.phase = 'play';
-    state.crowd = 0.45;
-    state.message = 'Shape the move — pass to the open man!';
+    state.crowd = 0.5;
+    state.message = 'Shape the move — the pass travels to the open man!';
     place(state, 'r-fw', 58, 36);
     place(state, 'r-mf2', 72, 49);
     place(state, 'r-mf1', 46, 16);
     place(state, 'r-df', 24, 30);
-    place(state, 'b-df', 64, 29);
+    place(state, 'b-df', 63, 30);
     place(state, 'b-mf1', 68, 15);
     place(state, 'b-mf2', 61, 51);
     place(state, 'b-fw', 52, 30);
     place(state, 'b-gk', 96, 27);
-    state.ball.x = 60; state.ball.y = 37;
-    state.ball.ownerId = 'r-fw';
+    state.ball.x = 63.5; state.ball.y = 41.5;
+    state.ball.ownerId = null;
+    state.passTargetId = 'r-mf2';
+    state.ball.trail = [
+      { x: 59.3, y: 37.4 }, { x: 60.8, y: 38.8 }, { x: 62.2, y: 40.2 },
+    ];
     playerById(state, 'r-fw').stamina = 62;
     playerById(state, 'b-df').stamina = 41;
   } else if (shot === 'goal') {
